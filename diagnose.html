@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnose</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background:#0b0b0b;
+    color:white;
+    text-align:center;
+}
+
+h1 {
+    color:gold;
+    margin-top:40px;
+}
+
+.box {
+    margin:40px auto;
+    max-width:400px;
+    padding:25px;
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+/* SELECT */
+select {
+    padding:12px;
+    border-radius:10px;
+    width:80%;
+}
+
+/* BUTTON */
+button {
+    margin-top:15px;
+    padding:12px 20px;
+    background:gold;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.05);
+}
+
+#result {
+    margin-top:20px;
+    font-size:18px;
+    color:#00ff88;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔧 Car Diagnosis</h1>
+
+<div class="box">
+
+<select id="problem">
+<option value="">اختار المشكلة</option>
+<option value="start">مش بتدور</option>
+<option value="heat">سخونة</option>
+<option value="sound">صوت غريب</option>
+</select>
+
+<br>
+
+<button onclick="diagnose()">تشخيص</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+async function diagnose() {
+    let p = document.getElementById("problem").value;
+
+    let res = await fetch("http://localhost:3000/diagnose", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({problem:p})
+    });
+
+    let data = await res.json();
+
+    document.getElementById("result").innerHTML = data.result;
+}
+</script>
+
+</body>
+</html>
